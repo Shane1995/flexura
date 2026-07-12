@@ -1,0 +1,21 @@
+{
+  // Deliberately extends expo/tsconfig.base, not the repo's tsconfig.base.json:
+  // Metro/RN need CommonJS-flavored module resolution that conflicts with the
+  // bundler/ESNext settings lib/* use.
+  "extends": "expo/tsconfig.base",
+  "compilerOptions": {
+    "strict": true,
+    "noUncheckedIndexedAccess": true,
+    "paths": {
+      "@/*": ["./src/*"],
+      "@/assets/*": ["./assets/*"]
+    }
+  },
+  "include": [
+    "**/*.ts",
+    "**/*.tsx",
+    ".expo/types/**/*.ts",
+    "expo-env.d.ts",
+    "nativewind-env.d.ts"
+  ]
+}
